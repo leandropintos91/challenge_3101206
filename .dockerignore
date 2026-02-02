@@ -1,0 +1,13 @@
+# .dockerignore
+/target
+*.iml
+*.log
+*.md
+.idea
+*.swp
+*.swo
+*.bak
+*.tmp
+*.DS_Store
+.git
+.gitignore

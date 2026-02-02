@@ -4,7 +4,7 @@ import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import com.example.challenge_31012026.respository.FilesRepository
 import com.example.challenge_31012026.dto.FilesDto
-import com.example.challenge_31012026.respository.MetricsService
+import com.example.challenge_31012026.service.MetricsService
 import com.example.challenge_31012026.dto.Metrics
 
 import com.example.challenge_31012026.exceptions.FileNotFoundException
@@ -30,6 +30,7 @@ class FilesController(
             cloudWatch.fileUploaded()
 			ResponseEntity.ok("File saved: ${request.filename}")
 		} catch (e: Exception) {
+			e.printStackTrace()
 			ResponseEntity.internalServerError().body("Error when saving file: ${e.message}")
 		}
 	}
@@ -47,7 +48,5 @@ class FilesController(
 			ResponseEntity.internalServerError().body("Error reading file: ${e.message}")
 		}
 	}
-
-    
     
 }
